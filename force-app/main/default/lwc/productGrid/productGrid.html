@@ -1,0 +1,27 @@
+<template>
+    <div class="products-section slds-p-vertical_large">
+        <h2 class="products-title slds-text-align_center">PRODUCTS</h2>
+
+        <div class="products-wrapper">
+            <div class="slds-grid slds-wrap slds-grid_align-center">
+                <template for:each={productList} for:item="product">
+                    <div key={product.Id}
+                         class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_medium">
+                        <div class="product-card">
+                            <img class="product-image" src={product.Image} alt={product.Name}>
+                            <div class="slds-p-around_small">
+                                <p class="product-brand">{product.Brand}</p>
+                                <p class="product-name">{product.Name}</p>
+                                <p class="product-price">
+                                    <span class="slds-m-right_large">Dealer Price :</span>
+                                    <span>₹{product.MinPrice} - ₹{product.MaxPrice} Lakh</span>
+                                </p>
+                                <button class="view-button" data-id={product.Id} onclick={handleViewProduct}>View Product</button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

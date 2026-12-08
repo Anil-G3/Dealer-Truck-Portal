@@ -1,0 +1,50 @@
+.featured-product-card {
+    background-color: #E31212;
+    min-height: 500px;
+    padding: 40px;
+    color: white;
+}
+
+.featured-product-text {
+    padding-left: 20px;
+}
+
+.featured-product-text h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.featured-product-text p {
+    font-size: 1.3rem;
+}
+
+.featured-product-image {
+    position: relative;   /* skip if it's already absolute */
+    isolation: isolate;   /* keeps the shadow above the red background */
+}
+
+.featured-product-image img {
+    display: block;
+    width: 110%;
+    height: auto;
+    object-fit: contain;
+    transform: translateY(-15px);
+    /* old filter removed */
+}
+
+.featured-product-image::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    bottom: 7%;
+    width: 110%;
+    height: 28%;
+    background:
+        radial-gradient(ellipse 36% 22% at 55% 50%, rgba(0, 0, 0, 0.75), transparent 100%),
+        radial-gradient(ellipse closest-side, rgba(0, 0, 0, 0.45), transparent);
+    filter: blur(10px);
+    transform: rotate(-4deg);
+    pointer-events: none;
+}

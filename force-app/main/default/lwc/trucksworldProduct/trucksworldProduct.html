@@ -1,0 +1,24 @@
+<template>
+
+    <c-portal-nav-bar></c-portal-nav-bar>
+
+    <div class="featured-product-card slds-grid slds-grid_vertical-align-center slds-wrap">
+
+        <div class="featured-product-text slds-size_5-of-12">
+
+            <h1>{featuredProductName}</h1>
+            <p>{featuredProductBrand}</p>
+
+        </div>
+
+        <div class="featured-product-image slds-size_7-of-12">
+
+            <img src={featuredProductImage} alt="Featured Truck" />
+
+        </div>
+
+    </div>
+
+    <c-product-grid></c-product-grid>
+
+</template>
