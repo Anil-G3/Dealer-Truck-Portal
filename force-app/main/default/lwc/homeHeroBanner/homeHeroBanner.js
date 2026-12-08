@@ -1,13 +1,16 @@
 import { LightningElement, wire } from 'lwc';
+import { NavigationMixin } from 'lightning/navigation';
 import trucksworldpics from '@salesforce/resourceUrl/trucksworld';
-import getFeaturedTruck from '@salesforce/apex/TrucksworldController.getFeaturedTruck';
+import getFeaturedTruck from '@salesforce/apex/TrucksworldController.getFeaturedProduct';
 
-export default class HomeHeroBanner extends LightningElement {
+export default class HomeHeroBanner extends NavigationMixin(LightningElement) {
 
     heroBanner = trucksworldpics + '/bgimages/Tata_Hero_Bg.jpg';
     transportImage = trucksworldpics + '/bgimages/Transport_image.jpg';
-    truckTileImage = trucksworldpics + '/bgimages/Truck_tiles_bg.jpg';
-    serviceTileImage = trucksworldpics + '/bgimages/Services_tile_bg.jpg';
+    // truckTileImage = trucksworldpics + '/bgimages/Truck_tiles_bg.jpg';
+    // serviceTileImage = trucksworldpics + '/bgimages/Services_tile_bg.jpg';
+
+    truckBuilderImage = trucksworldpics + '/bgimages/Truck_Builder_bg.jpg';
 
     featuredTruckName;
     featuredTruckBrand;
@@ -20,6 +23,15 @@ export default class HomeHeroBanner extends LightningElement {
         } else if (error) {
             console.log(error.body.message);
         }
+    }
+
+    handleTruckTileClick() {
+        this[NavigationMixin.Navigate]({
+            type: 'comm__namedPage',
+            attributes: {
+                name: 'products__c'
+            }
+        });
     }
 
 }

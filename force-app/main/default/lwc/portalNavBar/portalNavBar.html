@@ -1,19 +1,19 @@
 <template>
 
-    <div class="navbar">
+    <div class="navbar slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
 
-        <div class="logo-section">
+        <div class="logo-section slds-grid slds-grid_vertical-align-center">
             <img src={logo} alt="Logo pic"/>
             <h1>TRUCKSWORLD</h1>
         </div>
 
-        <div class="nav-section">
-            <lightning-button label="Home" variant="base"></lightning-button>
-            <lightning-button label="Products" variant="base"></lightning-button>
-            <lightning-button label="Enquiries" variant="base"></lightning-button>
+        <div class="nav-section slds-grid slds-wrap slds-grid_vertical-align-center">
+            <lightning-button label="Home" variant="base" onclick={handleHomeClick}></lightning-button>
+            <lightning-button label="Products" variant="base" onclick={handleProductsClick}></lightning-button>
+            <lightning-button label="Enquiries" variant="base" onclick={handleEnquiriesClick}></lightning-button>
             <p>ANIL G</p>
         </div>
 
     </div>
-    
+
 </template>

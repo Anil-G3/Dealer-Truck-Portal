@@ -12,24 +12,55 @@
 
     </div>
 
-    <!-- Transport Content -->
-    <div class="transport-content">
+     <!-- Transport Content -->
+    <div class="transport-content slds-grid slds-wrap slds-grid_vertical-stretch">
 
-        <div class="transport-content-text">
+        <div class="transport-content-text slds-col slds-size_1-of-1 slds-medium-size_3-of-5 slds-grid slds-grid_vertical slds-grid_align-center">
             <p class="transport-content-text-heading">TRANSPORT SOLUTIONS THAT SUIT YOUR BUSINESS.</p>
-            <p>Explore a diverse range of trucks and services, and discover the ideal
+            <p class="transport-content-text-body">Explore a diverse range of trucks and services, and discover the ideal
                 solution for all your transportation needs. You'll find the perfect fit
                 here.
             </p>
-
         </div>
-        
-        <div class="transport-content-image">
+
+        <div class="transport-content-image slds-col slds-size_1-of-1 slds-medium-size_2-of-5">
             <img src={transportImage} alt="Transport Image"/>
         </div>
-    
+
     </div>
 
+    <!-- Truck and Service Tile -->
+    <div class="truck-service-tile slds-grid slds-wrap slds-grid_vertical-stretch">
+
+        <div class="truck-tile slds-col slds-size_1-of-1 slds-medium-size_1-of-2 
+        slds-grid slds-grid_vertical slds-grid_align-center" onclick={handleTruckTileClick}>
+            <p class="ts-tile-header">Trucks</p>
+            <p>Get to know our trucks and explore the wide range of choices and details available</p>
+        </div>
+
+        <div class="service-tile slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-grid slds-grid_vertical slds-grid_align-center">
+            <p class="ts-tile-header">Services</p>
+            <p>Keep your fleet in perfect condition and your business moving.
+                Discover smarter ways to increase your uptime, manage your fleet,
+                and improve energy efficiency.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Truck Builder -->
+    <div class="truck-builder">
+
+        <img src={truckBuilderImage} alt="Truck Builder Image" />
+
+        <div class="truck-builder-text">
+            <h1>BUILD YOUR TRUCK</h1>
+            <p>Customize and design your ideal truck based on your customers requirements. 
+                Long-haul logistics, construction, or any other industry – this is where you’ll 
+                find the truck that perfectly aligns with your customers requirements.</p>
+        </div>
+
+    </div>
 
 
 </template>
