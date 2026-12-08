@@ -1,8 +1,36 @@
 public with sharing class TrucksworldController {
 
     @AuraEnabled(cacheable=true)
-    public static List<Product2> getFeaturedTruck() {
-        return [SELECT Id, Name, Brand__c FROM Product2 WHERE Is_Featured__c = true LIMIT 1];
+    public static List<Product2> getFeaturedProduct() {
+        return [SELECT Id, Name, Brand__c, 	Card_Image_URL__c FROM Product2 WHERE Is_Featured__c = true LIMIT 1];
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static List<Product2> getProducts() {
+        return [SELECT Id, Name, Brand__c, Min_Price__c, Max_Price__c, 
+            Banner_Image_URL__c FROM Product2 WHERE Banner_Image_URL__c <> null];
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static Product2 getProductById(Id productId) {
+        return [SELECT Id, Name, ProductCode, Brand__c, Card_Image_URL__c,
+                   Power_hp__c, Engine_Capacity_cc__c, GVW_kg__c, Banner_Image_URL__c,
+                   Fuel_Tank_Capacity_Ltr__c, Payload_kg__c, Wheelbase_mm__c,
+                   No_of_Tyres__c, Fuel_Type__c, Chassis__c, Max_Speed__c,
+                   Mileage_kmpl__c, Engine_Type__c, Dealer_Price__c, Tax_Percent__c
+            FROM Product2
+            WHERE Id = :productId AND IsActive = true
+            WITH USER_MODE
+            LIMIT 1];
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static User getCurrentUserDetails() {
+        return [SELECT Id, Name, ContactId, Contact.AccountId
+            FROM User
+            WHERE Id = :UserInfo.getUserId()
+            WITH USER_MODE
+            LIMIT 1];
     }
 
 }
