@@ -1,0 +1,44 @@
+<template>
+    <div class="form-section slds-p-around_large">
+        <div class="form-card slds-p-around_large">
+            <h2 class="form-title slds-text-align_center slds-m-bottom_medium">ENTER YOUR ENQUIRIES</h2>
+            <p lwc:if={errorMessage}>{errorMessage}</p>
+
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-input label="Dealer Name" value={dealerName} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-input label="Account Id" value={accountId} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-input label="Name" value={product.Name} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-input label="Product Code" value={product.ProductCode} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-input label="Dealer Price" value={dealerPriceText} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-input type="number" label="Quantity" min="1" step="1"
+                                     value={quantity} onchange={handleQuantity}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-input label="Tax %" value={taxPercent} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-input label="Total Price" value={totalPriceText} disabled></lightning-input>
+                </div>
+            </div>
+
+            <div class="slds-text-align_right slds-m-top_medium">
+                <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+                <lightning-button class="slds-m-left_x-small" variant="brand-outline"
+                                  label="Add to Enquiries" disabled={isInvalid}></lightning-button>
+                <lightning-button class="slds-m-left_x-small" variant="brand"
+                                  label="Submit" disabled={isInvalid}></lightning-button>
+            </div>
+        </div>
+    </div>
+</template>

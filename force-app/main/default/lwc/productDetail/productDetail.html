@@ -1,0 +1,32 @@
+<template>
+    
+    <c-portal-nav-bar></c-portal-nav-bar>
+
+    <p lwc:if={errorMessage}>{errorMessage}</p>
+
+    <template lwc:if={product}>
+    
+        <div class="hero">
+    
+            <img class="hero-bg" src={product.Banner_Image_URL__c} alt={product.Name}>
+    
+            <div class="hero-slant"></div>
+    
+            <div class="hero-text">
+                <p class="hero-brand">{product.Brand__c}</p>
+                <p class="hero-name">{product.Name}</p>
+            </div>
+    
+        </div>
+    
+        <div class="spec-bar">
+            <c-spec-strip product={product}></c-spec-strip>
+        </div>
+    
+        <c-spec-table product={product}></c-spec-table>
+        
+        <c-enquiry-form product={product}></c-enquiry-form>
+    
+    </template>
+
+</template>

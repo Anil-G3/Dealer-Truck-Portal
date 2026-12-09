@@ -1,0 +1,16 @@
+<template>
+    <div class="slds-grid slds-wrap">
+        <template for:each={specs} for:item="spec">
+            <div key={spec.label}
+                 class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6 slds-p-around_x-small">
+                <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center">
+                    <img class="spec-icon" src={spec.iconUrl} alt="">
+                    <div class="slds-m-left_small">
+                        <p class="spec-label">{spec.label}</p>
+                        <p>{spec.text}</p>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

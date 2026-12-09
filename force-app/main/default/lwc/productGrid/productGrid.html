@@ -1,10 +1,13 @@
 <template>
     <div class="products-section slds-p-vertical_large">
+        
         <h2 class="products-title slds-text-align_center">PRODUCTS</h2>
 
         <div class="products-wrapper">
+            
             <div class="slds-grid slds-wrap slds-grid_align-center">
                 <template for:each={productList} for:item="product">
+
                     <div key={product.Id}
                          class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_medium">
                         <div class="product-card">
@@ -20,8 +23,10 @@
                             </div>
                         </div>
                     </div>
+                
                 </template>
             </div>
+        
         </div>
     </div>
 </template>

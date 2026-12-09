@@ -1,0 +1,15 @@
+.form-section {
+    background: linear-gradient(to bottom, #5c2d30, #7a2226);
+}
+
+.form-card {
+    max-width: 75rem;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 0.5rem;
+}
+
+.form-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+}

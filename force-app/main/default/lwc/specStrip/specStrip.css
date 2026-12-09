@@ -1,0 +1,14 @@
+.spec-icon {
+    box-sizing: border-box;
+    width: 4rem;
+    height: 4rem;
+    padding: 0.75rem;
+    border: 1px solid #bbbbbb;
+    border-radius: 50%;
+    filter: brightness(0) invert(1);   /* makes the icon white */
+}
+
+.spec-label {
+    font-size: 1rem;
+    font-weight: 700;
+}

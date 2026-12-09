@@ -25,12 +25,15 @@ public with sharing class TrucksworldController {
     }
 
     @AuraEnabled(cacheable=true)
-    public static User getCurrentUserDetails() {
-        return [SELECT Id, Name, ContactId, Contact.AccountId
-            FROM User
-            WHERE Id = :UserInfo.getUserId()
-            WITH USER_MODE
-            LIMIT 1];
+    public static List<Enquiry__c> getMyEnquiries() {
+        return [SELECT Id, Name, Product__r.Name, Account__r.Name, Dealer__r.Name, Quantity__c, Status__c, 
+        Tax_Percent__c, Total_Price__c FROM Enquiry__c];
     }
+
+@AuraEnabled(cacheable=true)
+public static String getCurrentUserDetails() {
+    return UserInfo.getName();
+}
+
 
 }
