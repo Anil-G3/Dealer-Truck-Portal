@@ -1,6 +1,8 @@
 <template>
     <div class="form-section slds-p-around_large">
+
         <div class="form-card slds-p-around_large">
+            
             <h2 class="form-title slds-text-align_center slds-m-bottom_medium">ENTER YOUR ENQUIRIES</h2>
             <p lwc:if={errorMessage}>{errorMessage}</p>
 
@@ -35,9 +37,9 @@
             <div class="slds-text-align_right slds-m-top_medium">
                 <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
                 <lightning-button class="slds-m-left_x-small" variant="brand-outline"
-                                  label="Add to Enquiries" disabled={isInvalid}></lightning-button>
+                                  label="Add to Enquiries" onclick={handleAddEnquiry} disabled={isInvalid}></lightning-button>
                 <lightning-button class="slds-m-left_x-small" variant="brand"
-                                  label="Submit" disabled={isInvalid}></lightning-button>
+                                  label="Submit" onclick={handleSubmit} disabled={isInvalid}></lightning-button>
             </div>
         </div>
     </div>

@@ -28,9 +28,29 @@
     margin: 0;
 }
 
-.nav-section lightning-button {
-    --slds-c-button-text-color: white;
-    --slds-c-button-text-color-hover: white;
-    --slds-c-button-neutral-color-background: transparent;
-    --slds-c-button-neutral-color-border: transparent;
+
+.user-info {
+    margin: 0%;
+    color: white;
+}
+
+.nav-section button {
+    color: white;
+    font-weight: bold;
+    background: transparent;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.nav-section button:hover {
+    background-color: white;
+    color: #E31212;
+    border-radius: 5px;
+}
+
+.nav-section button:active {
+    background-color: white;
+    color:#E31212;
+    border-radius: 5px;
 }

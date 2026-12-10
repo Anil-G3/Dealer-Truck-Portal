@@ -1,0 +1,61 @@
+<template>
+
+    <c-portal-nav-bar></c-portal-nav-bar>
+
+    <div class="banner-section">
+        <img src={enquiryBanner} alt="Enquiry Page Banner" />
+
+        <div class="banner-content">
+            <h1>MY ENQUIRIES</h1>
+            <p>Track your purchase enquiries and stay updated.</p>
+        </div>
+    </div>
+
+    <div class="slds-box">
+
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Tax</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <template for:each={enquiryList} for:item="enq">
+                    <tr key={enq.Id}>
+                        <td>{enq.ProductName}</td>
+                        <td>{enq.Quantity}</td>
+                        <td>{enq.TaxPercent}</td>
+                        <td>{enq.TotalPrice}</td>
+                        <td>{enq.Status}</td>
+                        <td style="height: 70px;">
+                            <div
+                                class="slds-grid slds-grid_align-center slds-grid_vertical-align-center slds-gutters_small">
+
+                                <div class="slds-col">
+                                    <lightning-button label="Submit" variant="success"></lightning-button>
+                                </div>
+
+                                <div class="slds-col">
+                                    <lightning-button label="Delete" variant="destructive"></lightning-button>
+                                </div>
+
+                            </div>
+                        </td>
+                    </tr>
+                </template>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</template>

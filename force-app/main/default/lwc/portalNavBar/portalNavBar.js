@@ -10,7 +10,7 @@ export default class PortalNavBar extends NavigationMixin(LightningElement) {
     @wire(getCurrentUserDetails)
     wiredGetCurrentUserDetails({ data, error }) {
         if (data) {
-            this.currentUserName = data;
+            this.currentUserName = data.Name;
             console.log(data);
         } else if (error) {
             console.log(error.body.message);

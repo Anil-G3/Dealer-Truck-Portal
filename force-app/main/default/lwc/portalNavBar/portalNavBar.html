@@ -8,10 +8,15 @@
         </div>
 
         <div class="nav-section slds-grid slds-wrap slds-grid_vertical-align-center">
-            <lightning-button label="Home" variant="base" onclick={handleHomeClick}></lightning-button>
-            <lightning-button label="Products" variant="base" onclick={handleProductsClick}></lightning-button>
-            <lightning-button label="Enquiries" variant="base" onclick={handleEnquiriesClick}></lightning-button>
-            <p>{currentUserName}</p>
+            <button onclick={handleHomeClick}>Home</button>
+            <button onclick={handleProductsClick}>Products</button>
+            <button onclick={handleEnquiriesClick}>Enquiries</button>
+            
+            <div class="user-info slds-grid slds-grid_vertical-align-center slds-m-left_small">
+                <lightning-icon icon-name="utility:user" size="small" alternative-text="User profile" variant="inverse"></lightning-icon>
+                <p>{currentUserName}</p>
+            </div>
+        
         </div>
 
     </div>

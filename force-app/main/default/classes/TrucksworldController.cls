@@ -26,14 +26,58 @@ public with sharing class TrucksworldController {
 
     @AuraEnabled(cacheable=true)
     public static List<Enquiry__c> getMyEnquiries() {
+
+        User user = [SELECT Id, Name, ContactId from User WHERE Id = :UserInfo.getUserId()];
+
         return [SELECT Id, Name, Product__r.Name, Account__r.Name, Dealer__r.Name, Quantity__c, Status__c, 
-        Tax_Percent__c, Total_Price__c FROM Enquiry__c];
+        Tax_Percent__c, Total_Price__c FROM Enquiry__c WHERE Dealer__c = :user.ContactId];
     }
 
-@AuraEnabled(cacheable=true)
-public static String getCurrentUserDetails() {
-    return UserInfo.getName();
-}
+    @AuraEnabled(cacheable=true)
+    public static User getCurrentUserDetails() {
+        return [SELECT Id, Name, ContactId, AccountId, Account.Name, Email FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+    }
+
+    @AuraEnabled
+    public static void saveEnquiry(String name, String productId, String accountId, 
+        String dealerId, String status, Integer quantity, Integer taxPercent, Decimal totalPrice) {
+        
+            Enquiry__c enquiry = new Enquiry__c();
+            enquiry.Name = name;
+            enquiry.Product__c = productId;
+            enquiry.Account__c = accountId;
+            enquiry.Dealer__c = dealerId;
+            enquiry.Status__c = status;
+            enquiry.Quantity__c = quantity;
+            enquiry.Tax_Percent__c = taxPercent;
+            enquiry.Total_Price__c = totalPrice;
+
+            try {
+                insert enquiry;
+            } catch (Exception e) {
+                throw new AuraHandledException(e.getMessage());
+            }
+
+    }
+
+    @AuraEnabled
+    public static void saveLead(String firstName, String lastName, String email, String companyName, String leadSource, String status) {
+
+        Lead lead = new Lead();
+        lead.FirstName = firstName;
+        lead.LastName = lastName;
+        lead.Company = companyName;
+        lead.LeadSource = leadSource;
+        lead.Status = status;
+        lead.Email = email;
+
+        try {
+            insert lead;
+        } catch (Exception e) {
+            throw new AuraHandledException(e.getMessage());
+        }
+
+    }
 
 
 }

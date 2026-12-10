@@ -1,0 +1,48 @@
+.banner-section {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    overflow: hidden;
+}
+
+.banner-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.banner-content {
+    position: absolute;
+    top: 38%;
+    left: 2%;
+    transform: translateY(-30%);
+    color: white;
+}
+
+.banner-content h1 {
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.banner-content p {
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+thead th {
+    background-color: #444444;
+    color: white;
+    height: 55px;
+    padding: 16px 10px;
+    text-align: center;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+tbody td {
+    padding: 16px 10px;
+    text-align: center;
+    vertical-align: middle;
+}

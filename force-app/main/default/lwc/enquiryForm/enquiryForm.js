@@ -1,12 +1,20 @@
 import { LightningElement, api, wire } from 'lwc';
 import getCurrentUserDetails from '@salesforce/apex/TrucksworldController.getCurrentUserDetails';
+import saveEnquiry from '@salesforce/apex/TrucksworldController.saveEnquiry';
+import saveLead from '@salesforce/apex/TrucksworldController.saveLead';
+import Toast from 'lightning/toast';
 
 const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
 export default class EnquiryForm extends LightningElement {
+
     @api product;
+    @api productId
     dealerName;
+    dealerId;
     accountId;
+    accountName;
+    dealerEmail;
     quantity = '';
     errorMessage;
 
@@ -14,7 +22,11 @@ export default class EnquiryForm extends LightningElement {
     wiredUser({ data, error }) {
         if (data) {
             this.dealerName = data.Name;
-            this.accountId = data.Contact?.AccountId;
+            this.accountId = data.AccountId;
+            this.dealerId = data.ContactId;
+            this.accountName = data.Account?.Name;
+            console.log('Dealer Id: ' + this.dealerId);
+            console.log('Product Id: ' + this.productId);
         } else if (error) {
             this.errorMessage = error.body.message;
         }
@@ -34,7 +46,11 @@ export default class EnquiryForm extends LightningElement {
     }
 
     get totalPrice() {
-        return this.isInvalid ? 0 : this.dealerPrice * Number(this.quantity) * (1 + this.taxPercent / 100);
+        return this.isInvalid
+            ? 0
+            : Math.round(
+                this.dealerPrice * Number(this.quantity) * (1 + this.taxPercent / 100) * 100
+            ) / 100;
     }
 
     get dealerPriceText() {
@@ -52,4 +68,69 @@ export default class EnquiryForm extends LightningElement {
     handleCancel() {
         this.quantity = '';
     }
+
+    handleAddEnquiry() {
+
+        saveEnquiry({
+            name: this.dealerName + ' - Enquiry',
+            productId: this.productId,
+            accountId: this.accountId,
+            dealerId: this.dealerId,
+            status: 'Draft',
+            quantity: this.quantity,
+            taxPercent: this.taxPercent,
+            totalPrice: this.totalPrice
+        })
+            .then(result => {
+                Toast.show({
+                    label: 'Success',
+                    message: 'Equiry added successfully',
+                    variant: 'success', // 'info', 'success', 'warning', 'error'
+                    mode: 'dismissible' // 'dismissible', 'pester', 'sticky'
+                }, this);
+                this.quantity = '';
+            })
+            .catch(error => {
+                this.dispatchEvent(new ShowToastEvent({
+                    title: 'Error',
+                    message: 'Failed to add enquiry.',
+                    variant: 'error'
+                }));
+            })
+
+    }
+
+    handleSubmit() {
+
+        let nameParts = this.dealerName.trim().split(/\s+/);
+
+        let firstName = nameParts[0];
+        let lastName = nameParts[nameParts.length - 1];
+
+        saveLead({
+            firstName: firstName,
+            lastName: lastName,
+            email: this.dealerEmail,
+            companyName: this.accountName,
+            leadSource: 'Web',
+            status: 'Open - Not Contacted'
+        })
+            .then(result => {
+                Toast.show({
+                    label: 'Success',
+                    message: 'Equiry Submitted Successfully',
+                    variant: 'success',
+                    mode: 'dismissible'
+                }, this);
+                this.quantity = '';
+            })
+            .catch(error => {
+                this.dispatchEvent(new ShowToastEvent({
+                    title: 'Error',
+                    message: 'Failed to submit enquiry.',
+                    variant: 'error'
+                }));
+            })
+    }
+
 }

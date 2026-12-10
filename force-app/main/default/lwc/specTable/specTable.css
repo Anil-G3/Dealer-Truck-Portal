@@ -25,7 +25,6 @@
 .specs-table {
     width: 100%;
     border-collapse: collapse;
-    border-bottom: #ffffff 1px solid;
 }
 
 .specs-table td {

@@ -16,7 +16,7 @@
 .product-card {
     height: 100%;
     background: #3a3a3c;
-    border: 1px solid #9a9a9a;
+    border: 2px solid #9a9a9a;
 }
 
 .product-image {
@@ -40,10 +40,19 @@
 }
 
 .view-button {
-    background: #c23934;
+    background: #EA1D2D;
     color: #ffffff;
-    border: none;
-    border-radius: 4px;
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    padding: 0.5rem 1.25rem;
+    cursor: pointer;
+}
+
+.view-button:hover {
+    background: #d21929;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 10px;
     padding: 0.5rem 1.25rem;
     cursor: pointer;
 }
