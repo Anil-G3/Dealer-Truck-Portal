@@ -15,7 +15,8 @@
      <!-- Transport Content -->
     <div class="transport-content slds-grid slds-wrap slds-grid_vertical-stretch">
 
-        <div class="transport-content-text slds-col slds-size_1-of-1 slds-medium-size_3-of-5 slds-grid slds-grid_vertical slds-grid_align-center">
+        <div class="transport-content-text slds-col slds-size_1-of-1 slds-medium-size_3-of-5 slds-grid 
+        slds-grid_vertical slds-grid_align-center" style={transportStyle}>
             <p class="transport-content-text-heading">TRANSPORT SOLUTIONS THAT SUIT YOUR BUSINESS.</p>
             <p class="transport-content-text-body">Explore a diverse range of trucks and services, and discover the ideal
                 solution for all your transportation needs. You'll find the perfect fit
@@ -33,12 +34,13 @@
     <div class="truck-service-tile slds-grid slds-wrap slds-grid_vertical-stretch">
 
         <div class="truck-tile slds-col slds-size_1-of-1 slds-medium-size_1-of-2 
-        slds-grid slds-grid_vertical slds-grid_align-center" onclick={handleTruckTileClick}>
+        slds-grid slds-grid_vertical slds-grid_align-center"  style={truckTileStyle} onclick={handleTruckTileClick}>
             <p class="ts-tile-header">Trucks</p>
             <p>Get to know our trucks and explore the wide range of choices and details available</p>
         </div>
 
-        <div class="service-tile slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-grid slds-grid_vertical slds-grid_align-center">
+        <div class="service-tile slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-grid slds-grid_vertical slds-grid_align-center"
+        style={serviceTileStyle}>
             <p class="ts-tile-header">Services</p>
             <p>Keep your fleet in perfect condition and your business moving.
                 Discover smarter ways to increase your uptime, manage your fleet,

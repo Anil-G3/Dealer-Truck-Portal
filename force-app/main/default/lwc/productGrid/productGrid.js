@@ -4,13 +4,18 @@ import { NavigationMixin } from 'lightning/navigation';
 
 export default class ProductGrid extends NavigationMixin(LightningElement) {
 
+    // Products shown in the grid
     productList;
 
+    // Load all products
     @wire(getProducts)
     wiredGetProducts({ data, error }) {
         if (data) {
+
+            // Convert rupees to lakh, show "-" if there is no price
             const toLakh = value => value ? (value / 100000).toFixed(2) : '-';
 
+            // Keep only the details each card needs
             this.productList = data.map(product => ({
                 Id: product.Id,
                 Name: product.Name,
@@ -24,6 +29,7 @@ export default class ProductGrid extends NavigationMixin(LightningElement) {
         }
     }
 
+    // Open the details page and pass the product Id in the URL
     handleViewProduct(event) {
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',

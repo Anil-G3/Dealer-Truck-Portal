@@ -1,50 +1,137 @@
+/* Stretch the component edge to edge and close the theme gaps */
+:host {
+    display: block;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: -20px;
+    margin-bottom: -20px;
+}
+
+/* Red banner */
 .featured-product-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+    padding: 10px 40px 70px;
     background-color: #E31212;
-    min-height: 500px;
-    padding: 40px;
     color: white;
 }
 
+/* Grey slant along the bottom */
+.featured-product-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 90px;
+    background: #3a3a3c;
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+/* Brand and model name */
 .featured-product-text {
-    padding-left: 20px;
+    position: relative;
+    z-index: 1;
+    padding-left: 14%;
 }
 
 .featured-product-text h1 {
-    font-size: 4rem;
+    margin: 0;
+    font-size: clamp(3.5rem, 6vw, 7rem);
     font-weight: bold;
-    line-height: 1.1;
+    line-height: 1;
+    text-transform: uppercase;
 }
 
 .featured-product-text p {
-    font-size: 1.3rem;
+    margin-top: 0.75rem;
+    font-size: clamp(1.3rem, 2vw, 2.2rem);
 }
 
+/* Truck sits above the slant */
 .featured-product-image {
-    position: relative;   /* skip if it's already absolute */
-    isolation: isolate;   /* keeps the shadow above the red background */
+    position: relative;
+    z-index: 1;
 }
 
 .featured-product-image img {
     display: block;
-    width: 110%;
-    height: auto;
+    width: 100%;
+    height: 380px;
     object-fit: contain;
-    transform: translateY(-15px);
-    /* old filter removed */
+    transform: translateX(-8%) scale(1.25);
 }
 
+/* Ground shadow under the wheels */
 .featured-product-image::after {
     content: "";
     position: absolute;
     z-index: -1;
     left: 0;
-    bottom: 7%;
-    width: 110%;
-    height: 28%;
+    bottom: -14%;
+    width: 100%;
+    height: 30%;
     background:
-        radial-gradient(ellipse 36% 22% at 55% 50%, rgba(0, 0, 0, 0.75), transparent 100%),
+        radial-gradient(ellipse 38% 28% at 55% 50%, rgba(0, 0, 0, 0.75), transparent 100%),
         radial-gradient(ellipse closest-side, rgba(0, 0, 0, 0.45), transparent);
     filter: blur(10px);
-    transform: rotate(-4deg);
-    pointer-events: none;
+    transform: translateX(-8%) rotate(-4deg) scale(1.15);
+}
+
+/* Overlap the grid slightly to hide the line under the banner */
+c-product-grid {
+    display: block;
+    position: relative;  
+    z-index: 2;
+    margin-top: -2px;
+}
+
+/* Tablet and mobile*/
+@media (max-width: 63.9375em) {
+    .featured-product-card {
+        min-height: auto;
+        padding: 20px 16px 60px;
+    }
+
+    /* Smaller slant on small screens */
+    .featured-product-card::after {
+        height: 50px;
+        clip-path: polygon(0 calc(100% - 1px), 100% 0, 100% 100%, 0 100%);
+    }
+
+    .featured-product-text {
+        padding-left: 0;
+        text-align: center;
+    }
+
+    /* Show the truck first, text below it */
+    .featured-product-image {
+        order: -1;
+    }
+
+    .featured-product-image img {
+        height: 300px;
+        transform: none;
+    }
+
+    .featured-product-image::after {
+        bottom: 3%;
+        transform: rotate(-4deg);
+    }
+}
+
+/* Mobile only */
+@media (max-width: 47.9375em) {
+    .featured-product-text h1 {
+        font-size: 2.5rem;
+    }
+
+    .featured-product-text p {
+        font-size: 1.2rem;
+    }
+
+    .featured-product-image img {
+        height: 200px;
+    }
 }

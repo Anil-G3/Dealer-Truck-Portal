@@ -1,4 +1,6 @@
 <template>
+
+    <!-- Products section -->
     <div class="products-section slds-p-vertical_large">
         
         <h2 class="products-title slds-text-align_center">PRODUCTS</h2>
@@ -6,6 +8,8 @@
         <div class="products-wrapper">
             
             <div class="slds-grid slds-wrap slds-grid_align-center">
+
+                <!-- Iterating through each product and displaying in tablular form -->
                 <template for:each={productList} for:item="product">
 
                     <div key={product.Id}

@@ -1,19 +1,23 @@
 <template>
 
+    <!-- Header: logo on the left, menu on the right -->
     <div class="navbar slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
 
+        <!-- Logo and site name -->
         <div class="logo-section slds-grid slds-grid_vertical-align-center">
             <img src={logo} alt="Logo pic"/>
             <h1>TRUCKSWORLD</h1>
         </div>
 
-        <div class="nav-section slds-grid slds-wrap slds-grid_vertical-align-center">
-            <button onclick={handleHomeClick}>Home</button>
-            <button onclick={handleProductsClick}>Products</button>
-            <button onclick={handleEnquiriesClick}>Enquiries</button>
+        <!-- Menu buttons -->
+        <div class="nav-section slds-grid slds-wrap slds-grid_vertical-align-center slds-m-right_small">
+            <button class={homePage} onclick={handleHomeClick}>Home</button>
+            <button class={productsPage} onclick={handleProductsClick}>Products</button>
+            <button class={enquiriesPage} onclick={handleEnquiriesClick}>Enquiries</button>
             
+            <!-- Logged-in dealer Name -->
             <div class="user-info slds-grid slds-grid_vertical-align-center slds-m-left_small">
-                <lightning-icon icon-name="utility:user" size="small" alternative-text="User profile" variant="inverse"></lightning-icon>
+                <lightning-icon icon-name="utility:user" variant="inverse" size="small" alternative-text="User profile"></lightning-icon>
                 <p>{currentUserName}</p>
             </div>
         

@@ -1,11 +1,14 @@
 <template>
     
+    <!-- Top navigation bar -->
     <c-portal-nav-bar></c-portal-nav-bar>
 
+    <!-- Shown if the product fails to load -->
     <p lwc:if={errorMessage}>{errorMessage}</p>
 
     <template lwc:if={product}>
     
+        <!-- Hero banner with brand and model name -->
         <div class="hero">
     
             <img class="hero-bg" src={product.Banner_Image_URL__c} alt={product.Name}>
@@ -19,12 +22,15 @@
     
         </div>
     
+        <!-- Key specs with icons -->
         <div class="spec-bar">
             <c-spec-strip product={product}></c-spec-strip>
         </div>
     
+        <!-- Full specification table -->
         <c-spec-table product={product}></c-spec-table>
         
+        <!-- Enquiry form -->
         <c-enquiry-form product={product} product-id={productId}></c-enquiry-form>
     
     </template>

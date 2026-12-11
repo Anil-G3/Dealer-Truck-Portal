@@ -25,6 +25,7 @@ export default class EnquiryForm extends LightningElement {
             this.accountId = data.AccountId;
             this.dealerId = data.ContactId;
             this.accountName = data.Account?.Name;
+            this.dealerEmail = data.Email;
             console.log('Dealer Id: ' + this.dealerId);
             console.log('Product Id: ' + this.productId);
         } else if (error) {
@@ -84,18 +85,19 @@ export default class EnquiryForm extends LightningElement {
             .then(result => {
                 Toast.show({
                     label: 'Success',
-                    message: 'Equiry added successfully',
+                    message: 'Enquiry added successfully',
                     variant: 'success', // 'info', 'success', 'warning', 'error'
                     mode: 'dismissible' // 'dismissible', 'pester', 'sticky'
                 }, this);
                 this.quantity = '';
             })
             .catch(error => {
-                this.dispatchEvent(new ShowToastEvent({
-                    title: 'Error',
+                Toast.show({
+                    label: 'Error',
                     message: 'Failed to add enquiry.',
-                    variant: 'error'
-                }));
+                    variant: 'error',
+                    mode: 'dismissible'
+                }, this);
             })
 
     }
@@ -116,21 +118,34 @@ export default class EnquiryForm extends LightningElement {
             status: 'Open - Not Contacted'
         })
             .then(result => {
+                return saveEnquiry({
+                    name: this.dealerName + ' - Enquiry',
+                    productId: this.productId,
+                    accountId: this.accountId,
+                    dealerId: this.dealerId,
+                    status: 'Submitted',
+                    quantity: this.quantity,
+                    taxPercent: this.taxPercent,
+                    totalPrice: this.totalPrice
+                });
+            })
+            .then(result => {
                 Toast.show({
                     label: 'Success',
-                    message: 'Equiry Submitted Successfully',
+                    message: 'Enquiry Submitted Successfully',
                     variant: 'success',
                     mode: 'dismissible'
                 }, this);
                 this.quantity = '';
             })
             .catch(error => {
-                this.dispatchEvent(new ShowToastEvent({
-                    title: 'Error',
+                console.log(error.body?.message);
+                Toast.show({
+                    label: 'Error',
                     message: 'Failed to submit enquiry.',
-                    variant: 'error'
-                }));
+                    variant: 'error',
+                    mode: 'dismissible'
+                }, this);
             })
     }
-
 }

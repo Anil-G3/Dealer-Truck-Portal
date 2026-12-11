@@ -1,3 +1,13 @@
+/* Stretch the page edge to edge and close the theme gaps */
+:host {
+    display: block;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: -20px;
+    margin-bottom: -20px;
+}
+
+/* Hero banner */
 .hero {
     position: relative;
     height: 28rem;
@@ -6,6 +16,7 @@
     color: #ffffff;
 }
 
+/* Slightly blurred truck picture behind the text */
 .hero-bg {
     width: 100%;
     height: 100%;
@@ -14,6 +25,7 @@
     transform: scale(1.05); 
 }
 
+/* Dark slant along the bottom */
 .hero-slant {
     position: absolute;
     left: 0;
@@ -24,6 +36,7 @@
     clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 100%);
 }
 
+/* Brand and model name */
 .hero-text {
     position: absolute;
     left: 8%;
@@ -43,18 +56,51 @@
     font-weight: 600;
 }
 
+/* Spec strip background */
 .spec-bar {
     padding: 0.5rem 0;
     background: #2b2b2d;
     color: #ffffff;
 }
 
-
+/* Desktop: spec strip sits over the bottom of the hero */
 @media (min-width: 64em) {
     .spec-bar {
         position: relative;
         height: 6.5rem;
         margin-top: -6.5rem;
         background: transparent;
+    }
+}
+
+/* Tablet and mobile */
+@media (max-width: 63.9375em) {
+    .hero {
+        height: 22rem;
+    }
+
+    .hero-brand {
+        font-size: 3rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 47.9375em) {
+    .hero {
+        height: 16rem;
+    }
+
+    .hero-text {
+        left: 16px;
+        right: 16px;
+        top: 20%;
+    }
+
+    .hero-brand {
+        font-size: 2.2rem;
+    }
+
+    .hero-name {
+        font-size: 1.1rem;
     }
 }

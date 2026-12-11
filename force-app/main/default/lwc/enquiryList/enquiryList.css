@@ -1,3 +1,11 @@
+:host {
+    display: block;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: -20px;
+    margin-bottom: -20px;
+}
+
 .banner-section {
     position: relative;
     width: 100%;
@@ -45,4 +53,185 @@ tbody td {
     padding: 16px 10px;
     text-align: center;
     vertical-align: middle;
+}
+
+.your-enquiries {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.enquiry-page {
+    background-color: #3a3a3c;
+}
+
+.enquiry-table-section {
+    padding: 20px;
+}
+
+.footer-section {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.footer-image {
+    width: 100%;
+    height: 100%;
+}
+
+.footer-content {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    color: white;
+    z-index: 1;
+}
+
+.footer-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.footer-description {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.browse-btn {
+    background: #e60000;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background-color: #198754;
+    color: white;
+    border: 1px solid #198754;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-btn {
+    background-color: #e60000;
+    color: white;
+    border: 1px solid #e60000;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: #146c43;
+}
+
+.delete-btn:hover {
+    background-color: #b80000;
+}
+
+.no-enqs h3 {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.enq-list-div {
+    background-color: #f3f3f3;
+}
+
+
+/* Tablet and mobile */
+@media (max-width: 63.9375em) {
+    thead th,
+    tbody td {
+        padding: 10px 6px;
+        font-size: 0.8rem;
+        white-space: normal;
+    }
+
+    .footer-image {
+        object-fit: cover;
+        object-position: right;
+    }
+}
+
+/* Mobile */
+@media (max-width: 47.9375em) {
+    thead { display: none; }
+
+    table, tbody, tr, td {
+        display: block;
+        width: 100%;
+    }
+
+    tr {
+        margin-bottom: 12px;
+        background: white;
+        border: 1px solid #cccccc;
+        border-radius: 8px;
+    }
+
+    tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        height: auto !important;
+        text-align: right;
+    }
+
+    tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+    }
+
+    .enq-list-div {
+        margin: 8px;
+        padding: 8px;
+    }
+
+    .banner-content { 
+        left: 16px; 
+    }
+
+    .banner-content h1 {
+        font-size: 24px; 
+    }
+    
+    .banner-content p { 
+        font-size: 13px; 
+    }
+
+    .footer-section { 
+        height: 220px; 
+    }
+    
+    .footer-content { 
+        left: 16px; 
+        right: 16px; 
+    }
+    
+    .footer-title { 
+        font-size: 20px; 
+    }
+    
+    .footer-description { 
+        font-size: 14px; 
+    }
+    
+    .browse-btn {
+        font-size: 14px; 
+        padding: 8px 20px; 
+    }
+
 }

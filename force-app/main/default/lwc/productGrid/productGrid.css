@@ -1,5 +1,6 @@
+/* Section background, grey fading into maroon */
 .products-section {
-    background: #3a3a3c;
+    background: linear-gradient(to bottom, #3a3a3c 30%, #7a2226);
     color: #ffffff;
 }
 
@@ -8,11 +9,13 @@
     font-weight: 700;
 }
 
+/* Keeps the cards centred on wide screens */
 .products-wrapper {
     max-width: 75rem;
     margin: 0 auto;
 }
 
+/* Product card */
 .product-card {
     height: 100%;
     background: #3a3a3c;
@@ -39,6 +42,7 @@
     font-size: 1rem;
 }
 
+/* View Product button */
 .view-button {
     background: #EA1D2D;
     color: #ffffff;
@@ -55,4 +59,15 @@
     border-radius: 10px;
     padding: 0.5rem 1.25rem;
     cursor: pointer;
+}
+
+/* Mobile only */
+@media (max-width: 47.9375em) {
+    .products-title {
+        font-size: 1.8rem;
+    }
+
+    .view-button {
+        width: 100%;
+    }
 }

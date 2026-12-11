@@ -1,0 +1,9 @@
+
+/* Stretch the page edge to edge to close the theme gaps */
+:host {
+    display: block;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: -20px;
+    margin-bottom: -20px;
+}

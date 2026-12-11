@@ -1,17 +1,21 @@
 <template>
 
+    <!-- Top navigation bar -->
     <c-portal-nav-bar></c-portal-nav-bar>
 
+    <!-- Featured truck banner: text on the left, picture on the right -->
     <div class="featured-product-card slds-grid slds-grid_vertical-align-center slds-wrap">
 
-        <div class="featured-product-text slds-size_5-of-12">
+        <!-- Brand and model name -->
+        <div class="featured-product-text slds-size_1-of-1 slds-large-size_5-of-12">
 
             <h1>{featuredProductBrand}</h1>
             <p>{featuredProductName}</p>
 
         </div>
 
-        <div class="featured-product-image slds-size_7-of-12">
+        <!-- Truck picture -->
+        <div class="featured-product-image slds-size_1-of-1 slds-large-size_7-of-12">
 
             <img src={featuredProductImage} alt="Featured Truck" />
 
@@ -19,6 +23,7 @@
 
     </div>
 
+    <!-- All products, shown as cards -->
     <c-product-grid></c-product-grid>
 
 </template>
