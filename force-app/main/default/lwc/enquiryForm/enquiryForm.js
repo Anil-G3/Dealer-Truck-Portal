@@ -4,20 +4,27 @@ import saveEnquiry from '@salesforce/apex/TrucksworldController.saveEnquiry';
 import saveLead from '@salesforce/apex/TrucksworldController.saveLead';
 import Toast from 'lightning/toast';
 
+// Indian rupee format, for example ₹61,70,000.00
 const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
 export default class EnquiryForm extends LightningElement {
 
+    // Product and its Id, passed in from the details page
     @api product;
     @api productId
+
+    // Dealer details, filled in from the logged-in user
     dealerName;
     dealerId;
     accountId;
     accountName;
     dealerEmail;
+
+    // Quantity typed by the dealer
     quantity = '';
     errorMessage;
 
+    // Get the logged-in dealer's details
     @wire(getCurrentUserDetails)
     wiredUser({ data, error }) {
         if (data) {
@@ -37,10 +44,12 @@ export default class EnquiryForm extends LightningElement {
         return this.product.Dealer_Price__c || 0;
     }
 
+    // Use 10% tax if the product has none
     get taxPercent() {
         return this.product.Tax_Percent__c != null ? this.product.Tax_Percent__c : 10;
     }
 
+    // Quantity must be a whole number of 1 or more
     get isInvalid() {
         const qty = Number(this.quantity);
         return !Number.isInteger(qty) || qty < 1 || !this.dealerPrice;
@@ -58,6 +67,7 @@ export default class EnquiryForm extends LightningElement {
         return rupees.format(this.dealerPrice);
     }
 
+    // Dealer price x quantity + tax, rounded to 2 decimals
     get totalPriceText() {
         return rupees.format(this.totalPrice);
     }
@@ -66,10 +76,12 @@ export default class EnquiryForm extends LightningElement {
         this.quantity = event.target.value;
     }
 
+    // Clear the quantity
     handleCancel() {
         this.quantity = '';
     }
 
+    // Save as a Draft enquiry
     handleAddEnquiry() {
 
         saveEnquiry({
@@ -102,6 +114,7 @@ export default class EnquiryForm extends LightningElement {
 
     }
 
+    // Create the lead first, then save the enquiry as Submitted
     handleSubmit() {
 
         let nameParts = this.dealerName.trim().split(/\s+/);

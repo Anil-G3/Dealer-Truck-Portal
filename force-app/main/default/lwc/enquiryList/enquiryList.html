@@ -1,7 +1,9 @@
 <template>
 
+    <!-- Top navigation bar -->
     <c-portal-nav-bar></c-portal-nav-bar>
 
+    <!-- Page banner -->
     <div class="banner-section">
         <img src={enquiryBanner} alt="Enquiry Page Banner" />
 
@@ -11,10 +13,12 @@
         </div>
     </div>
 
+    <!-- Enquiries box: table if there are enquiries, otherwise an empty message -->
     <div class="enq-list-div slds-box slds-m-around_medium slds-p-around_medium enquiry-table-section">
 
         <template lwc:if={hasEnquiries}>
 
+            <!-- Heading with icon -->
             <div class="slds-grid slds-grid_vertical-align-center slds-p-around_medium">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -26,6 +30,7 @@
                 <p class="your-enquiries slds-m-left_small">Your Enquiries</p>
             </div>
 
+            <!-- Display Dealer's Enquiries in tabluar form -->
             <table class="slds-table slds-table_cell-buffer slds-table_bordered">
                 <thead>
                     <tr>
@@ -40,6 +45,7 @@
 
                 <tbody>
 
+                    <!-- Iterating dealer's enquiry list -->
                     <template for:each={enquiryList} for:item="enq">
                         <tr key={enq.Id}>
                             <td data-label="Product">{enq.ProductName}</td>
@@ -48,6 +54,8 @@
                             <td data-label="Total Price">{enq.TotalPrice}</td>
                             <td data-label="Status">{enq.Status}</td>
                             <td data-label="Actions" style="height: 70px;">
+
+                                <!-- Draft: Submit and Delete. Other statuses: a message instead -->
                                 <template lwc:if={enq.isDraft}>
                                     <div
                                         class="slds-grid slds-grid_align-center slds-grid_vertical-align-center slds-gutters_small">
@@ -70,7 +78,7 @@
                                 </template>
 
                                 <template lwc:elseif={enq.isRejected}>
-                                    <span class="slds-text-color_error">Reject by sales team</span>
+                                    <span class="slds-text-color_error">Rejected by sales team</span>
                                 </template>
 
                                 <template lwc:else>
@@ -86,6 +94,7 @@
             </table>
         </template>
 
+        <!-- Shown when the dealer has no enquiries -->
         <template lwc:elseif={enquiryList}>
             <div
                 class="no-enqs slds-grid slds-grid_vertical slds-grid_align-center slds-grid_vertical-align-center slds-p-around_xx-large">
@@ -97,6 +106,7 @@
 
     </div>
 
+    <!-- Footer banner with a link to the Products page -->
     <div class="footer-section">
         <img src={footerBanner} alt="Footer Image" class="footer-image" />
 

@@ -1,10 +1,15 @@
 import { LightningElement, api } from 'lwc';
 
 export default class SpecTable extends LightningElement {
+
+    // Product passed in from the details page
     @api product;
 
+    // Build the table rows, showing "-" if a value is missing
     get rows() {
         const p = this.product;
+
+        // Adds the unit after the value, for example "500 hp"
         const show = (value, unit = '') => value != null ? `${value} ${unit}` : '-';
 
         return [

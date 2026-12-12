@@ -1,11 +1,16 @@
 <template>
+
+    <!-- Enquiry form section -->
     <div class="form-section slds-p-around_large">
 
         <div class="form-card slds-p-around_large">
 
             <h2 class="form-title slds-text-align_center slds-m-bottom_medium">ENTER YOUR ENQUIRIES</h2>
+
+            <!-- Shown if the user details fail to load -->
             <p lwc:if={errorMessage}>{errorMessage}</p>
 
+            <!-- Auto-filled fields are read-only, Quantity is the only editable one -->
             <div class="slds-grid slds-wrap slds-gutters_small">
                 <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
                     <lightning-input label="Dealer Name" value={dealerName} disabled></lightning-input>
@@ -34,6 +39,7 @@
                 </div>
             </div>
 
+            <!-- Cancel, Add to Enquiries (Draft) and Submit -->
             <div class="form-actions slds-text-align_right slds-m-top_medium">
                 <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
                 <lightning-button class="slds-m-left_x-small" variant="brand-outline" label="Add to Enquiries"

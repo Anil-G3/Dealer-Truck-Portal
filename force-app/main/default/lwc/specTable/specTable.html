@@ -1,12 +1,17 @@
 <template>
+
+    <!-- Specifications section -->
     <div class="specs-section slds-p-around_large">
         <h2 class="specs-title slds-text-align_center slds-m-bottom_large">SPECIFICATIONS</h2>
 
+        <!-- Truck picture on the left, table on the right (stacked on mobile and tablet) -->
         <div class="specs-box slds-grid slds-wrap slds-grid_vertical-align-center">
             <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-around_medium">
                 <img class="specs-image" src={product.Card_Image_URL__c} alt={product.Name}>
             </div>
             <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-around_medium">
+
+                <!-- Specification rows: name and value -->
                 <table class="specs-table">
                     <tbody>
                         <template for:each={rows} for:item="row">
@@ -17,7 +22,9 @@
                         </template>
                     </tbody>
                 </table>
+
             </div>
         </div>
+        
     </div>
 </template>

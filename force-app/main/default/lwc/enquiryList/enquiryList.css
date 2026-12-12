@@ -1,3 +1,4 @@
+/* Stretch the page edge to edge and close the theme gaps */
 :host {
     display: block;
     width: 100vw;
@@ -6,6 +7,7 @@
     margin-bottom: -20px;
 }
 
+/* Page banner */
 .banner-section {
     position: relative;
     width: 100%;
@@ -39,6 +41,7 @@
     line-height: 1.2;
 }
 
+/* Table header and cells */
 thead th {
     background-color: #444444;
     color: white;
@@ -61,14 +64,11 @@ tbody td {
     margin-bottom: 0;
 }
 
-.enquiry-page {
-    background-color: #3a3a3c;
-}
-
 .enquiry-table-section {
     padding: 20px;
 }
 
+/* Footer banner with text over the picture */
 .footer-section {
     position: relative;
     width: 100%;
@@ -112,6 +112,7 @@ tbody td {
     cursor: pointer;
 }
 
+/* Submit and Delete buttons */
 .submit-btn {
     background-color: #198754;
     color: white;
@@ -140,6 +141,7 @@ tbody td {
     background-color: #b80000;
 }
 
+/* Empty message */
 .no-enqs h3 {
     font-weight: bold;
     font-size: 18px;
