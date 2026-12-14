@@ -4,7 +4,6 @@ import updateSubmittedEnquiryStatus from '@salesforce/apex/TrucksworldController
 import deleteDraftEnquiries from '@salesforce/apex/TrucksworldController.deleteDraftEnquiries';
 import trucksworldpics from '@salesforce/resourceUrl/trucksworld';
 import Toast from 'lightning/toast';
-import { refreshApex } from '@salesforce/apex';
 import { NavigationMixin } from 'lightning/navigation';
 
 const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', trailingZeroDisplay: 'stripIfInteger' });
@@ -14,38 +13,37 @@ export default class EnquiryList extends NavigationMixin(LightningElement) {
     // Enquiries shown in the table
     enquiryList;
 
-    // Saved wire result, needed to refresh the table
-    wiredResult;
-
     // Images from the static resource
     enquiryBanner = trucksworldpics + '/bgimages/my_enquiries_banner.jpg';
     footerBanner = trucksworldpics + '/bgimages/Dusk_Highway_with_Red_Truck.jpg';
 
-    // Load the logged-in dealer's enquiries
-    @wire(getMyEnquiries)
-    wiredGetMyEnquiries(result) {
-        this.wiredResult = result;
+    // Load the enquiries every time the page opens
+    connectedCallback() {
+        this.loadEnquiries();
+    }
 
-        if (result.data) {
-
-            // Keep only what the table needs and add flags for each status
-            this.enquiryList = result.data.map(enq => ({
-                Id: enq.Id,
-                Name: enq.Name,
-                ProductName: enq.Product__r?.Name,
-                AccountName: enq.Account__r?.Name,
-                DealerName: enq.Dealer__r.Name,
-                Quantity: enq.Quantity__c,
-                Status: enq.Status__c,
-                TaxPercent: enq.Tax_Percent__c,
-                TotalPrice: enq.Total_Price__c != null ? rupees.format(enq.Total_Price__c) : null,
-                isDraft: enq.Status__c === 'Draft',
-                isApproved: enq.Status__c === 'Approved',
-                isRejected: enq.Status__c === 'Rejected'
-            }));
-        } else if (result.error) {
-            console.error(result.error.body.message);
-        }
+    // Get the logged-in dealer's enquiries
+    loadEnquiries() {
+        getMyEnquiries()
+            .then(data => {
+                this.enquiryList = data.map(enq => ({
+                    Id: enq.Id,
+                    Name: enq.Name,
+                    ProductName: enq.Product__r?.Name,
+                    AccountName: enq.Account__r?.Name,
+                    DealerName: enq.Dealer__r?.Name,
+                    Quantity: enq.Quantity__c,
+                    Status: enq.Status__c,
+                    TaxPercent: enq.Tax_Percent__c,
+                    TotalPrice: enq.Total_Price__c != null ? rupees.format(enq.Total_Price__c) : null,
+                    isDraft: enq.Status__c === 'Draft',
+                    isApproved: enq.Status__c === 'Approved',
+                    isRejected: enq.Status__c === 'Rejected'
+                }));
+            })
+            .catch(error => {
+                console.error(error.body?.message);
+            })
     }
 
     // Change a Draft enquiry to Submitted, then reload the table
@@ -58,7 +56,7 @@ export default class EnquiryList extends NavigationMixin(LightningElement) {
                     variant: 'success',
                     mode: 'dismissible'
                 }, this);
-                refreshApex(this.wiredResult);
+                this.loadEnquiries();
             })
             .catch(error => {
                 console.log(error.body?.message);
@@ -82,7 +80,7 @@ export default class EnquiryList extends NavigationMixin(LightningElement) {
                     variant: 'success',
                     mode: 'dismissible'
                 }, this);
-                refreshApex(this.wiredResult);
+                this.loadEnquiries();
             })
             .catch(error => {
                 console.log(error.body?.message);

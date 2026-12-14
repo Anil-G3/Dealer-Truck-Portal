@@ -4,7 +4,7 @@ public with sharing class TrucksworldController {
     // Retrieving featured truck details for the Home and Products banners
     @AuraEnabled(cacheable=true)
     public static List<Product2> getFeaturedProduct() {
-        return [SELECT Id, Name, Brand__c, 	Card_Image_URL__c FROM Product2 WHERE Is_Featured__c = true WITH USER_MODE LIMIT 1];
+        return [SELECT Id, Name, Brand__c, Card_Image_URL__c FROM Product2 WHERE Is_Featured__c = true WITH USER_MODE LIMIT 1];
     }
     
     // Retrieving all products with an image, for the product cards
@@ -29,7 +29,7 @@ public with sharing class TrucksworldController {
     }
     
     // Retrieving enquiries of the logged-in dealer only
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static List<Enquiry__c> getMyEnquiries() {
         
         User user = [SELECT Id, Name, ContactId from User WHERE Id = :UserInfo.getUserId()];
