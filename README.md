@@ -1,58 +1,70 @@
-# Salesforce DX Project
+# TrucksWorld Dealer Portal
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+A truck dealer portal built on Salesforce Experience Cloud with Lightning Web Components (LWC). Dealers browse truck products, view specifications and raise enquiries.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+## Features
 
-## Prerequisites
+- **Home**: navigation bar and hero banner
+- **Products**: featured product banner and product cards
+- **Product Details**: spec icon strip, specification table and enquiry form
+- **Enquiries**: list of the dealer's enquiries with Submit and Delete actions
 
-Before you start, make sure you have:
+## Tech Stack
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+| Layer | Technology |
+|---|---|
+| Platform | Salesforce Experience Cloud |
+| UI | LWC, SLDS grid, custom CSS |
+| Server side | Apex (`TrucksworldController`) |
+| Data | `Product2` (custom fields), `Enquiry__c`, `Lead` |
+| Assets | Static resources |
 
-## Project Structure
+## Components
 
-Your DX project follows this structure:
+| Component | Purpose |
+|---|---|
+| `trucksWorldHome` | Parent component of the Home page |
+| `portalNavBar` | Portal navigation |
+| `homeheroBanner` | Home page hero banner |
+| `ProductGrid` | Product cards, loaded through `getProducts` |
+| `EnquiryList` | Enquiry table, loaded through `getMyEnquiries` |
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Enquiry Flow
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+| Action | Result |
+|---|---|
+| **Add to Enquiry** (form) | Creates a Draft enquiry |
+| **Submit** (form) | Creates a Submitted enquiry and one Lead |
+| **Submit** (Enquiries table) | Changes a Draft enquiry to Submitted, no Lead |
 
-## Get Started
+## Product Data
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+Trucks are stored in the standard `Product2` object with custom fields such as `Brand__c`, `Chassis__c` and `Is_Featured__c`. The data is imported from CSV using Data Loader or the Import Wizard.
 
-## Common Salesforce CLI Commands
+The first batch has six featured models:
 
-Here are common CLI commands that you'll use the most:
+- Tata Prima E.28K
+- Tata Signa 2821.K RMC
+- Tata Signa 2832.K/.TK SRT
+- Mahindra Blazo I-TRK-46 4X2 Tractor
+- Eicher Pro 6040
+- Volvo FMX
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+## Setup
 
-## Use Agentforce Vibes to Build Lightning Apps
+1. Clone the repository.
+2. Authorize your org: `sf org login web --set-default`
+3. Deploy the source: `sf project deploy start --source-dir force-app`
+4. Create the custom fields and objects if they are not part of the repository.
+5. Import the product CSV into `Product2`.
+6. Upload the images and spec icons as static resources.
+7. Add the components to the pages in Experience Builder, then publish the site.
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+## Roadmap
 
-## Additional Resources
+- [ ] Mobile and tablet layouts
+- [ ] Enable Submit and Delete for Draft enquiries only
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+## Author
 
+[Anil-G3](https://github.com/Anil-G3)
