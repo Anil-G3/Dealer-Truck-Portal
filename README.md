@@ -15,8 +15,8 @@ A truck dealer portal built on Salesforce Experience Cloud with Lightning Web Co
 |---|---|
 | Platform | Salesforce Experience Cloud |
 | UI | LWC, SLDS grid, custom CSS |
-| Server side | Apex (`TrucksworldController`) |
-| Data | `Product2` (custom fields), `Enquiry__c`, `Lead` |
+| Server side | Apex (TrucksworldController) |
+| Data | Product2 (custom fields), Enquiry__c, Lead |
 | Assets | Static resources |
 
 ## Components
